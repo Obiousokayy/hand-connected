@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Air Draw - AR Hand Tracking</title>
+  <meta name="description" content="Futuristic AR Hand Tracking using MediaPipe">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <video class="input_video" autoplay playsinline></video>
+    <canvas class="output_canvas" width="1280" height="720"></canvas>
+    
+    <div class="ui-overlay">
+      <div class="header">
+        <h1>NEON AIR DRAW</h1>
+        <p class="status">SYSTEM ACTIVE <span class="dot"></span></p>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="label">HANDS DETECTED</span>
+          <span class="value" id="hands-count">0</span>
+        </div>
+        <div class="metric">
+          <span class="label">VELOCITY</span>
+          <span class="value" id="velocity-val">0.00</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="loading-screen" id="loading">
+      <div class="spinner"></div>
+      <h2>INITIALIZING NEURAL ENGINE...</h2>
+      <p>Loading MediaPipe Models</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
